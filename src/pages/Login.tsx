@@ -1,11 +1,17 @@
 
 import { useState } from "react";
-import { Facebook, Mail, LogIn, Linkedin, Google } from "lucide-react";
+import { Facebook, Mail, LogIn, Linkedin } from "lucide-react"; // Google removed
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useNavigate } from "react-router-dom";
+
+const GoogleIcon = () => (
+  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#EA4335] text-white font-bold text-[14px]">
+    G
+  </span>
+);
 
 const Login = () => {
   const [loginLoading, setLoginLoading] = useState(false);
@@ -98,7 +104,7 @@ const Login = () => {
                   onClick={handleLoginGoogle}
                   disabled={loginLoading}
                 >
-                  <Google size={22} />
+                  <GoogleIcon />
                   <span>Login with Google</span>
                 </Button>
                 <Button
@@ -186,7 +192,8 @@ const Login = () => {
                   onClick={handleLoginGoogle}
                   disabled={signupLoading}
                 >
-                  <Google size={22} /> Sign Up with Google
+                  <GoogleIcon />
+                  Sign Up with Google
                 </Button>
                 <Button
                   type="button"
