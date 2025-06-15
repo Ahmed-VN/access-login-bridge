@@ -1,29 +1,58 @@
 
 import { useState } from "react";
-import { Facebook, Mail, LogIn } from "lucide-react";
+import { Facebook, Mail, LogIn, Linkedin, Google } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [loginLoading, setLoginLoading] = useState(false);
   const [signupLoading, setSignupLoading] = useState(false);
+  const navigate = useNavigate();
 
-  // Handlers (placeholder; replace with actual logic)
-  const handleLoginFB = () => {
+  // Handlers (simulate login/signup, then navigate to /home)
+  const handleLoginFacebook = () => {
     setLoginLoading(true);
-    setTimeout(() => setLoginLoading(false), 900);
+    setTimeout(() => {
+      setLoginLoading(false);
+      navigate("/home");
+    }, 900);
   };
+
+  const handleLoginGoogle = () => {
+    setLoginLoading(true);
+    setTimeout(() => {
+      setLoginLoading(false);
+      navigate("/home");
+    }, 900);
+  };
+
+  const handleLoginLinkedIn = () => {
+    setLoginLoading(true);
+    setTimeout(() => {
+      setLoginLoading(false);
+      navigate("/home");
+    }, 900);
+  };
+
   const handleLoginEmail = (e: React.FormEvent) => {
     e.preventDefault();
     setLoginLoading(true);
-    setTimeout(() => setLoginLoading(false), 1200);
+    setTimeout(() => {
+      setLoginLoading(false);
+      navigate("/home");
+    }, 1200);
   };
+
   const handleSignupEmail = (e: React.FormEvent) => {
     e.preventDefault();
     setSignupLoading(true);
-    setTimeout(() => setSignupLoading(false), 1200);
+    setTimeout(() => {
+      setSignupLoading(false);
+      navigate("/home");
+    }, 1200);
   };
 
   return (
@@ -55,12 +84,32 @@ const Login = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full py-6 flex items-center justify-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50 transition mb-2"
-                  onClick={handleLoginFB}
+                  className="w-full py-4 flex items-center justify-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50 transition mb-2"
+                  onClick={handleLoginFacebook}
                   disabled={loginLoading}
                 >
                   <Facebook size={22} />
                   <span>Login with Facebook</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full py-4 flex items-center justify-center gap-2 border-red-500 text-red-600 hover:bg-red-50 transition mb-2"
+                  onClick={handleLoginGoogle}
+                  disabled={loginLoading}
+                >
+                  <Google size={22} />
+                  <span>Login with Google</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full py-4 flex items-center justify-center gap-2 border-blue-800 text-blue-800 hover:bg-blue-100 transition mb-2"
+                  onClick={handleLoginLinkedIn}
+                  disabled={loginLoading}
+                >
+                  <Linkedin size={22} />
+                  <span>Login with LinkedIn</span>
                 </Button>
                 <div className="relative flex items-center justify-center py-2">
                   <div className="border-t w-full" />
@@ -124,11 +173,29 @@ const Login = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full py-6 flex items-center justify-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50 transition"
-                  onClick={handleLoginFB}
+                  className="w-full py-4 flex items-center justify-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50 transition"
+                  onClick={handleLoginFacebook}
                   disabled={signupLoading}
                 >
                   <Facebook size={22} /> Sign Up with Facebook
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full py-4 flex items-center justify-center gap-2 border-red-500 text-red-600 hover:bg-red-50 transition"
+                  onClick={handleLoginGoogle}
+                  disabled={signupLoading}
+                >
+                  <Google size={22} /> Sign Up with Google
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full py-4 flex items-center justify-center gap-2 border-blue-800 text-blue-800 hover:bg-blue-100 transition"
+                  onClick={handleLoginLinkedIn}
+                  disabled={signupLoading}
+                >
+                  <Linkedin size={22} /> Sign Up with LinkedIn
                 </Button>
               </form>
             </TabsContent>
